@@ -1,10 +1,12 @@
 import typing
 
+from django.apps import apps
 from django.core.exceptions import ValidationError
 from django.db import models
 from django.utils import timezone
 from django.utils.translation import gettext_lazy as _
 
+from .conf import ninja_keys_settings
 from .crypto import KeyGenerator
 from .utils import concatenate
 from .validators import validate_timezone_aware
@@ -138,4 +140,13 @@ class AbstractAPIKey(models.Model):
 
 
 class APIKey(AbstractAPIKey):
-    pass
+    class Meta(AbstractAPIKey.Meta):
+        swappable = "NINJA_KEYS_API_KEY_MODEL"
+
+
+def get_api_key_model() -> typing.Type[AbstractAPIKey]:
+    app_label, model_name = ninja_keys_settings.API_KEY_MODEL.split(".")
+    return typing.cast(
+        typing.Type[AbstractAPIKey],
+        apps.get_model(app_label, model_name),
+    )

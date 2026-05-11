@@ -5,7 +5,7 @@ from django.db import models
 from django.http.request import HttpRequest
 from django.utils.translation import gettext_lazy as _
 
-from .models import AbstractAPIKey, APIKey
+from .models import AbstractAPIKey, get_api_key_model
 
 
 class APIKeyModelAdmin(admin.ModelAdmin):
@@ -56,4 +56,4 @@ class APIKeyModelAdmin(admin.ModelAdmin):
             obj.save()
 
 
-admin.site.register(APIKey, APIKeyModelAdmin)
+admin.site.register(get_api_key_model(), APIKeyModelAdmin)

@@ -2,7 +2,7 @@ import typing
 
 from ninja.security import APIKeyHeader
 
-from ninja_keys.models import AbstractAPIKey, APIKey
+from ninja_keys.models import AbstractAPIKey, get_api_key_model
 
 
 class BaseApiKeyAuth(APIKeyHeader):
@@ -16,4 +16,6 @@ class BaseApiKeyAuth(APIKeyHeader):
 
 
 class ApiKeyAuth(BaseApiKeyAuth):
-    model = APIKey
+    @property
+    def model(self):  # type: ignore[override]
+        return get_api_key_model()

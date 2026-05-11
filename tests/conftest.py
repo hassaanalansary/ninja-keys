@@ -5,6 +5,7 @@ def pytest_configure() -> None:
     settings.configure(
         **{
             "SECRET_KEY": "abcd",
+            "NINJA_KEYS_API_KEY_MODEL": "ninja_keys.APIKey",
             "USE_TZ": True,
             "INSTALLED_APPS": [
                 # Mandatory
