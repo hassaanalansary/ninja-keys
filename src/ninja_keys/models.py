@@ -6,7 +6,6 @@ from django.db import models
 from django.utils import timezone
 from django.utils.translation import gettext_lazy as _
 
-from .conf import ninja_keys_settings
 from .crypto import KeyGenerator
 from .utils import concatenate
 from .validators import validate_timezone_aware
@@ -145,8 +144,10 @@ class APIKey(AbstractAPIKey):
 
 
 def get_api_key_model() -> typing.Type[AbstractAPIKey]:
-    app_label, model_name = ninja_keys_settings.API_KEY_MODEL.split(".")
+    from django.conf import settings
+
+    model_string = getattr(settings, "NINJA_KEYS_API_KEY_MODEL", "ninja_keys.APIKey")
     return typing.cast(
         typing.Type[AbstractAPIKey],
-        apps.get_model(app_label, model_name),
+        apps.get_model(model_string),
     )
